@@ -1,0 +1,9 @@
+[project]
+name = "ft_package"
+version = "0.0.1"
+description = "A sample test package"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{name = "eagle"}, {email = "eagle@student.42.fr"},]
+urls = { homepage = "https://github.com/eagle/ft_package" }
+requires-python = ">=3.9"
