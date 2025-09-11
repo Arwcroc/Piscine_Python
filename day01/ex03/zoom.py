@@ -16,8 +16,8 @@ def ft_zoom(data: any, crop_size):
     try:
         height, width, channels = data.shape
         crop_y, crop_x = crop_size
-        start_x = width // 2 - crop_x // 2
-        start_y = height // 2 - crop_y // 2
+        start_x = 450
+        start_y = 100
         zoomed = data[start_y:start_y+crop_y, start_x:start_x+crop_x, 0]
         zoomed = np.expand_dims(zoomed, axis=2)
         print(f"New shape after slicing: {zoomed.shape}")

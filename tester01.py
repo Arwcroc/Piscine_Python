@@ -156,42 +156,42 @@ ft_load(missing_path, (400, 400))
 txt_path = os.path.join(os.path.dirname(__file__), "day01", "ex03", "jesuisla.txt")
 ft_load(txt_path, (400, 400))
 
-# print("----------")
-# print("Test Ex05")
-# print("")
-# print("Tester ft_load + filtres d'image (invert, red, green, blue, grey)")
-# print("")
+print("----------")
+print("Test Ex05")
+print("")
+print("Tester ft_load + filtres d'image (invert, red, green, blue, grey)")
+print("")
 
-# sys.path.insert(0, os.path.join(os.path.dirname(__file__), "day01", "ex05"))
-# import load_image
-# importlib.reload(load_image)
-# from load_image import ft_load
-# sys.path.insert(0, os.path.join(os.path.dirname(__file__), "day01", "ex05"))
-# from pimp_image import ft_invert, ft_red, ft_green, ft_blue, ft_grey
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "day01", "ex05"))
+import load_image
+importlib.reload(load_image)
+from load_image import ft_load
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "day01", "ex05"))
+from pimp_image import ft_invert, ft_red, ft_green, ft_blue, ft_grey
 
-# print("")
-# print("Tests unitaires directs sur ft_load + filtres")
-# print("")
+print("")
+print("Tests unitaires directs sur ft_load + filtres")
+print("")
 
-# image_path = os.path.join(os.path.dirname(__file__), "day01", "ex05", "landscape.jpg")
-# array = ft_load(image_path)
+image_path = os.path.join(os.path.dirname(__file__), "day01", "ex05", "landscape.jpg")
+array = ft_load(image_path)
 
-# if array is not None:
-#     print("Applying invert filter")
-#     ft_invert(array)
+if array is not None:
+    print("Applying invert filter")
+    ft_invert(array)
 
-#     print("Applying red filter")
-#     ft_red(array)
+    print("Applying red filter")
+    ft_red(array)
 
-#     print("Applying green filter")
-#     ft_green(array)
+    print("Applying green filter")
+    ft_green(array)
 
-#     print("Applying blue filter")
-#     ft_blue(array)
+    print("Applying blue filter")
+    ft_blue(array)
 
-#     print("Applying grey filter")
-#     ft_grey(array)
+    print("Applying grey filter")
+    ft_grey(array)
 
-# # Cas d’erreur : fichier inexistant
-# missing_path = os.path.join(os.path.dirname(__file__), "day01", "ex05", "missing.jpg")
-# ft_load(missing_path)
+# Cas d’erreur : fichier inexistant
+missing_path = os.path.join(os.path.dirname(__file__), "day01", "ex05", "missing.jpg")
+ft_load(missing_path)
