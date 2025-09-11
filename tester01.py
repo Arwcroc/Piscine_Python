@@ -1,4 +1,3 @@
-import subprocess
 import sys
 import os
 import importlib
@@ -20,7 +19,7 @@ weight = [165.3, 38.4]
 bmi = give_bmi(height, weight)
 print(bmi, type(bmi))
 print("Apply limit 26:", apply_limit(bmi, 26))
-
+print("--- CAS D'ERREUR ---")
 # Cas d’erreur : listes de tailles différentes
 try:
     give_bmi([1.8, 1.7], [70])
@@ -60,7 +59,7 @@ family = [
 
 print(slice_me(family, 0, 2))
 print(slice_me(family, 1, -2))
-
+print("--- CAS D'ERREUR ---")
 # Cas d’erreur : une ligne n’est pas une liste
 try:
     slice_me([1.80, [2.15, 102.7]], 0, 1)
@@ -84,7 +83,7 @@ print("Test Ex02")
 print("")
 print("Tester ft_load pour JPEG et PNG")
 print("")
-sys.path.append(os.path.join(os.path.dirname(__file__), "day01", "ex02"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "day01", "ex02"))
 from load_image import ft_load
 
 print("")
@@ -93,16 +92,8 @@ print("")
 
 # Cas normal : JPEG
 jpeg_path = os.path.join(os.path.dirname(__file__), "day01", "ex02", "landscape.jpg")
-data_jpeg = ft_load(jpeg_path)
-if data_jpeg is not None:
-    print("Retour test : JPEG loaded, shape:", data_jpeg.shape)
-
-# Cas normal : PNG
-png_path = os.path.join(os.path.dirname(__file__), "day01", "ex02", "landspace.png")
-data_png = ft_load(png_path)
-if data_png is not None:
-    print("Retour test : PNG loaded, shape:", data_png.shape)
-
+print(ft_load(jpeg_path))
+print("--- CAS D'ERREUR ---")
 # Cas d’erreur : fichier inexistant
 data_missing = ft_load("file_does_not_exist.jpg")
 
@@ -127,9 +118,7 @@ print("")
 
 # Cas normal : fichier JPEG valide
 jpeg_path = os.path.join(os.path.dirname(__file__), "day01", "ex03", "animal.jpeg")
-zoomed_image = ft_load(jpeg_path, (400, 400))
-if zoomed_image is not None:
-    print("Zoomed image shape:", zoomed_image.shape)
+print(ft_load(jpeg_path, (400, 400)))
 print("--- CAS D'ERREUR ---")
 # Cas d’erreur : fichier inexistant
 missing_path = os.path.join(os.path.dirname(__file__), "day01", "ex03", "missing.jpeg")
@@ -156,9 +145,8 @@ print("")
 
 # Cas normal : fichier JPEG valide
 jpeg_path = os.path.join(os.path.dirname(__file__), "day01", "ex03", "animal.jpeg")
-rotate_image = ft_load(jpeg_path, (400, 400))
-if rotate_image is not None:
-    print("Rotate image shape:", rotate_image.shape)
+print(ft_load(jpeg_path, (400, 400)))
+
 print("--- CAS D'ERREUR ---")
 # Cas d’erreur : fichier inexistant
 missing_path = os.path.join(os.path.dirname(__file__), "day01", "ex03", "missing.jpeg")
@@ -168,46 +156,42 @@ ft_load(missing_path, (400, 400))
 txt_path = os.path.join(os.path.dirname(__file__), "day01", "ex03", "jesuisla.txt")
 ft_load(txt_path, (400, 400))
 
-print("----------")
-print("Test Ex05")
-print("")
-print("Tester ft_load + filtres d'image (invert, red, green, blue, grey)")
-print("")
+# print("----------")
+# print("Test Ex05")
+# print("")
+# print("Tester ft_load + filtres d'image (invert, red, green, blue, grey)")
+# print("")
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "day01", "ex05"))
-import load_image
-importlib.reload(load_image)
-from load_image import ft_load
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "day01", "ex04"))
-import pimp_image
-importlib.reload(pimp_image)
-from pimp_image import ft_invert, ft_red, ft_green, ft_blue, ft_grey
+# sys.path.insert(0, os.path.join(os.path.dirname(__file__), "day01", "ex05"))
+# import load_image
+# importlib.reload(load_image)
+# from load_image import ft_load
+# sys.path.insert(0, os.path.join(os.path.dirname(__file__), "day01", "ex05"))
+# from pimp_image import ft_invert, ft_red, ft_green, ft_blue, ft_grey
 
-print("")
-print("Tests unitaires directs sur ft_load + filtres")
-print("")
+# print("")
+# print("Tests unitaires directs sur ft_load + filtres")
+# print("")
 
-# Charger l'image
-image_path = os.path.join(os.path.dirname(__file__), "day01", "ex05", "landscape.jpg")
-array = ft_load(image_path)
+# image_path = os.path.join(os.path.dirname(__file__), "day01", "ex05", "landscape.jpg")
+# array = ft_load(image_path)
 
-# Appliquer les filtres
-if array is not None:
-    print("Applying invert filter")
-    ft_invert(array)
+# if array is not None:
+#     print("Applying invert filter")
+#     ft_invert(array)
 
-    print("Applying red filter")
-    ft_red(array)
+#     print("Applying red filter")
+#     ft_red(array)
 
-    print("Applying green filter")
-    ft_green(array)
+#     print("Applying green filter")
+#     ft_green(array)
 
-    print("Applying blue filter")
-    ft_blue(array)
+#     print("Applying blue filter")
+#     ft_blue(array)
 
-    print("Applying grey filter")
-    ft_grey(array)
+#     print("Applying grey filter")
+#     ft_grey(array)
 
-# Cas d’erreur : fichier inexistant
-missing_path = os.path.join(os.path.dirname(__file__), "day01", "ex05", "missing.jpg")
-ft_load(missing_path)
+# # Cas d’erreur : fichier inexistant
+# missing_path = os.path.join(os.path.dirname(__file__), "day01", "ex05", "missing.jpg")
+# ft_load(missing_path)

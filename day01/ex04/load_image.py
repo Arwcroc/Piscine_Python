@@ -42,8 +42,6 @@ def ft_load(path: str, crop_size):
         img = Image.open(path)
         img = img.convert('RGB')
         data = np.array(img)
-        print(f"The shape of image is: {data.shape}")
-        print(data)
         zoomed = ft_rotate(data, crop_size)
         return zoomed
     except FileNotFoundError:

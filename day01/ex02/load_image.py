@@ -37,7 +37,6 @@ def ft_load(path: str):
         return None
     try:
         img = Image.open(path)
-        print(f"Image format: {img.format}")
         img = img.convert('RGB')
         data = np.array(img)
         print(f"The shape of image is: {data.shape}")
