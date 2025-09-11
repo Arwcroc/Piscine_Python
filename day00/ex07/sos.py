@@ -71,7 +71,7 @@ def text_to_morse(text):
     return ' '.join(morse_dict.get(char, '?') for char in text)
 
 
-if __name__ == '__main__':
+def main():
     try:
         assert len(sys.argv) == 2, "the arguments are bad"
         arg = sys.argv[1]
@@ -81,3 +81,7 @@ if __name__ == '__main__':
         print(f"{err.__class__.__name__}: {err}")
     except BaseException as err:
         print(f"Error: {err.__class__.__name__}")
+
+
+if __name__ == '__main__':
+    main()
