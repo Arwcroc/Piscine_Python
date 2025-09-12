@@ -1,6 +1,7 @@
 from PIL import Image
 import numpy as np
 from rotate import ft_rotate
+import sys
 
 
 def is_jpeg(path: str) -> bool:
@@ -48,3 +49,20 @@ def ft_load(path: str, crop_size):
         print(f"Error: File '{path}' not found.")
     except Exception as e:
         print(f"Error: {e}")
+
+
+def main():
+    """Main function expecting arguments: path height width"""
+    path = sys.argv[1]
+    try:
+        height = int(sys.argv[2])
+        width = int(sys.argv[3])
+    except ValueError:
+        print("Error: height and width must be integers.")
+        return
+
+    ft_load(path, (height, width))
+
+
+if __name__ == "__main__":
+    main()

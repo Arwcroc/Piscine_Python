@@ -110,23 +110,24 @@ print("")
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "day01", "ex03"))
 import load_image
 importlib.reload(load_image)
-from load_image import ft_load
 
 print("")
-print("Tests unitaires directs sur ft_load + ft_zoom")
+print("Tests unitaires")
 print("")
 
-# Cas normal : fichier JPEG valide
 jpeg_path = os.path.join(os.path.dirname(__file__), "day01", "ex03", "animal.jpeg")
-print(ft_load(jpeg_path, (400, 400)))
-print("--- CAS D'ERREUR ---")
-# Cas d’erreur : fichier inexistant
-missing_path = os.path.join(os.path.dirname(__file__), "day01", "ex03", "missing.jpeg")
-ft_load(missing_path, (400, 400))
+sys.argv = ["load_image.py", jpeg_path, "400", "400"]
+load_image.main()
 
-# Cas d’erreur : format non supporté (PNG ou txt)
+print("--- CAS D'ERREUR ---")
+
+missing_path = os.path.join(os.path.dirname(__file__), "day01", "ex03", "missing.jpeg")
+sys.argv = ["load_image.py", missing_path, "400", "400"]
+load_image.main()
+
 txt_path = os.path.join(os.path.dirname(__file__), "day01", "ex03", "jesuisla.txt")
-ft_load(txt_path, (400, 400))
+sys.argv = ["load_image.py", txt_path, "400", "400"]
+load_image.main()
 
 print("----------")
 print("Test Ex04")
@@ -137,24 +138,24 @@ print("")
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "day01", "ex04"))
 import load_image
 importlib.reload(load_image)
-from load_image import ft_load
 
 print("")
-print("Tests unitaires directs sur ft_load + ft_rotate")
+print("Tests unitaires")
 print("")
 
-# Cas normal : fichier JPEG valide
-jpeg_path = os.path.join(os.path.dirname(__file__), "day01", "ex03", "animal.jpeg")
-print(ft_load(jpeg_path, (400, 400)))
+jpeg_path = os.path.join(os.path.dirname(__file__), "day01", "ex04", "animal.jpeg")
+sys.argv = ["load_image.py", jpeg_path, "400", "400"]
+load_image.main()
 
 print("--- CAS D'ERREUR ---")
-# Cas d’erreur : fichier inexistant
-missing_path = os.path.join(os.path.dirname(__file__), "day01", "ex03", "missing.jpeg")
-ft_load(missing_path, (400, 400))
 
-# Cas d’erreur : format non supporté (PNG ou txt)
-txt_path = os.path.join(os.path.dirname(__file__), "day01", "ex03", "jesuisla.txt")
-ft_load(txt_path, (400, 400))
+missing_path = os.path.join(os.path.dirname(__file__), "day01", "ex04", "missing.jpeg")
+sys.argv = ["load_image.py", missing_path, "400", "400"]
+load_image.main()
+
+txt_path = os.path.join(os.path.dirname(__file__), "day01", "ex04", "jesuisla.txt")
+sys.argv = ["load_image.py", txt_path, "400", "400"]
+load_image.main()
 
 print("----------")
 print("Test Ex05")
@@ -191,6 +192,8 @@ if array is not None:
 
     print("Applying grey filter")
     ft_grey(array)
+
+print("--- CAS D'ERREUR ---")
 
 # Cas d’erreur : fichier inexistant
 missing_path = os.path.join(os.path.dirname(__file__), "day01", "ex05", "missing.jpg")

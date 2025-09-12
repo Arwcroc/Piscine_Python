@@ -27,6 +27,7 @@ def ft_zoom(data: any, crop_size):
         print(f"Error while zooming the image: {e}")
         return None
 
+
 def ft_rotate(data: any, crop_size):
     """
     Crop the center of an image and rotate it (transpose).
@@ -38,13 +39,13 @@ def ft_rotate(data: any, crop_size):
     Returns:
         numpy.ndarray | None: Rotated grayscale image, or None if failed.
     """
-    try: 
+    try:
         rotated = np.transpose(ft_zoom(data, crop_size))
-        print(f"New shape after Transpose: {rotated.shape}") 
-        print(rotated) 
-        plt.imshow(rotated, cmap="gray") 
-        plt.show() 
-        return rotated 
-    except Exception as e: 
+        print(f"New shape after Transpose: {rotated.shape}")
+        print(rotated)
+        plt.imshow(rotated, cmap="gray")
+        plt.show()
+        return rotated
+    except Exception as e:
         print(f"Error while rotate the image: {e}")
         return None
